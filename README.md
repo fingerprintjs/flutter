@@ -88,7 +88,7 @@ dependencyResolutionManagement {
 
 ### iOS with CocoaPods
 
-Skip this with Swift Package Manager. CocoaPods trunk is read-only ([CocoaPods blog](https://blog.cocoapods.org/CocoaPods-Specs-Repo/)), so it has no Fingerprint iOS SDK 4.4.0. Add the SDK podspec to the `Runner` target in `ios/Podfile`:
+Skip this with Swift Package Manager. CocoaPods trunk is read-only ([CocoaPods blog](https://blog.cocoapods.org/CocoaPods-Specs-Repo/)), so it has no Fingerprint iOS SDK 4.4.0 or greater. Add the SDK podspec to the `Runner` target in `ios/Podfile`:
 
 ```ruby
 target 'Runner' do
