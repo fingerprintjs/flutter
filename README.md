@@ -86,6 +86,17 @@ dependencyResolutionManagement {
 }
 ```
 
+### iOS with CocoaPods
+
+Skip this with Swift Package Manager. CocoaPods trunk is read-only ([CocoaPods blog](https://blog.cocoapods.org/CocoaPods-Specs-Repo/)), so it has no Fingerprint iOS SDK 4.4.0. Add the SDK podspec to the `Runner` target in `ios/Podfile`:
+
+```ruby
+target 'Runner' do
+  pod 'Fingerprint-iOS', :podspec => 'https://raw.githubusercontent.com/fingerprintjs/fingerprint-ios/4.4.0/Fingerprint-iOS.podspec'
+  # ...
+end
+```
+
 ### Web platform (Optional)
 
 To use this plugin on the web, add the bundled v4 loader `<script>` tag to the `<head>` of your HTML template inside the `web/index.html` file:
