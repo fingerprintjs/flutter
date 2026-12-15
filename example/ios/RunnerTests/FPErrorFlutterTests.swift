@@ -34,11 +34,16 @@ struct FPErrorFlutterTests {
     "request_read_timeout",
     "public_api_key_not_found",
     "secret_api_key_required",  // no Dart constant, still passed through
+    "code_unknown_to_sdk",  // not in APIError.Code
   ])
   func forwardsServerCodeUnchanged(serverCode: String) throws {
     let json = #"{"version":"v4","event_id":"event-id","error":{"code":"\#(serverCode)","message":"message"}}"#
     let apiError = try JSONDecoder().decode(APIError.self, from: Data(json.utf8))
 
-    #expect(FPError.apiError(apiError).pigeonFields().code == serverCode)
+    let fields = FPError.apiError(apiError).pigeonFields()
+
+    #expect(fields.code == serverCode)
+    #expect(fields.message == "message")
+    #expect(fields.eventId == "event-id")
   }
 }

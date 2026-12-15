@@ -16,8 +16,9 @@ extension FPError {
     case .invalidURLParams:
       return ("invalid_url_params", description, nil)
     case .apiError(let apiError):
-      // rawValue is the code string the server sent.
-      let code = apiError.errorDetails?.code?.rawValue ?? "unknown_error"
+      // rawCode is the code string the server sent, also for codes the SDK
+      // does not know (then `code` is nil).
+      let code = apiError.errorDetails?.rawCode ?? "unknown_error"
       let message = apiError.errorDetails?.message ?? description
       return (code, message, apiError.eventId)
     // Inner value is usually URLError. Its localizedDescription is the
@@ -30,7 +31,6 @@ extension FPError {
       return ("invalid_response_type", description, nil)
     case .clientTimeout:
       return ("client_timeout", description, nil)
-    // Also used for server codes missing from APIError.Code.
     case .unknownError:
       fallthrough
     @unknown default:
