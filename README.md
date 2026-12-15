@@ -97,6 +97,8 @@ target 'Runner' do
 end
 ```
 
+Remove this line if you later enable Swift Package Manager, or Xcode will fail with duplicate `Fingerprint.framework` outputs.
+
 ### Web platform (Optional)
 
 To use this plugin on the web, add the bundled v4 loader `<script>` tag to the `<head>` of your HTML template inside the `web/index.html` file:
