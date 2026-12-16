@@ -3,4 +3,4 @@
 
 /// The `fingerprint_flutter` package version, e.g. for logs or support
 /// requests.
-const fingerprintFlutterVersion = '5.2.0';
+const fingerprintFlutterVersion = '5.3.0-rc.0';

@@ -1,5 +1,18 @@
 # Fingerprint Flutter
 
+## 5.3.0-rc.0
+
+### Minor Changes
+
+- Android and iOS: use native Fingerprint SDK 4.4.x. On iOS, server error codes the native SDK does not know are now passed through with their message and event ID instead of becoming `unknown_error`.
+
+  CocoaPods trunk is read-only, so CocoaPods apps must add `pod 'Fingerprint-iOS', :podspec => 'https://raw.githubusercontent.com/fingerprintjs/fingerprint-ios/4.4.0/Fingerprint-iOS.podspec'` to the `Runner` target in `ios/Podfile`. Swift Package Manager apps need no change. ([8a3f9c9](https://github.com/fingerprintjs/flutter/commit/8a3f9c9b05111eaf8d2d5e688c10057b7afb9016))
+
+### Supported Native SDK Version Range
+
+- Fingerprint iOS SDK Version Range: **`>= 4.4.0 and < 4.5.0`**
+- Fingerprint Android SDK Version Range: **`>= 4.4.0 and < 4.5.0`**
+
 ## 5.2.0
 
 ### Minor Changes
