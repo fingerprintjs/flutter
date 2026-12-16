@@ -1,6 +1,6 @@
 {
   "name": "fingerprint_flutter",
-  "version": "5.3.0-rc.0",
+  "version": "5.3.0",
   "private": true,
   "scripts": {
     "changeset:version": "changeset version && bash ./scripts/update_version.sh",
