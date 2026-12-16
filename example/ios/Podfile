@@ -31,6 +31,14 @@ target 'Runner' do
   use_frameworks!
   use_modular_headers!
 
+  # CocoaPods trunk is read-only and lacks Fingerprint-iOS 4.4.0+. Keep the tag
+  # in sync with ios/fingerprint_flutter/Package.swift. Skip when SwiftPM is
+  # enabled, or both managers embed Fingerprint.framework and Xcode fails.
+  flutter_plugins = flutter_parse_plugins_file(File.expand_path('../.flutter-plugins-dependencies', __dir__))
+  unless flutter_get_swift_package_manager_enabled(flutter_plugins, 'ios')
+    pod 'Fingerprint-iOS', :podspec => 'https://raw.githubusercontent.com/fingerprintjs/fingerprint-ios/4.4.0/Fingerprint-iOS.podspec'
+  end
+
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
 end
 

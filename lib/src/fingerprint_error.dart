@@ -5,7 +5,7 @@
 ///
 /// Server codes that become [unknownError]:
 /// - Android: codes without a constant here. Message is kept.
-/// - Android and iOS: codes the native SDK does not know. Message is lost.
+/// - Android: codes the native SDK does not know. Message is lost.
 final class FingerprintError implements Exception {
   // Server errors returned by Identification API.
   static const failed = 'failed';
