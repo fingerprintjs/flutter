@@ -69,7 +69,7 @@ dependencies:
   flutter:
     sdk: flutter
   ...
-  fingerprint_flutter: ^5.2.0
+  fingerprint_flutter: ^5.3.0-rc.0
 ```
 
 Run `flutter pub get` to download and install the package.
